@@ -1,7 +1,7 @@
 # Lab 5 -- Encoding forensics
 
 Pair: <Surname> / <Partner>  Driver first half: <Surname>
-Date: 14.12.2026 · Tools: Git Bash on the host laptop (`file`, `xxd`, `iconv`), Excel
+Tools: Git Bash on the host laptop (`file`, `xxd`, `iconv`), Excel
 (ru-RU locale), LibreOffice Calc 26.8, `cat` in the Ubuntu guest `osarch-ubuntu`
 
 ## What I received
