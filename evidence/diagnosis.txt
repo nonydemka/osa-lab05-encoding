@@ -1,0 +1,37 @@
+# Lab 5 diagnosis, made BEFORE any conversion -- Git Bash on the host laptop, 14.12.2026 00:11
+# sha256 of the original (same as the file downloaded from Canvas):
+fecc66e3d7ab4e51f7d72f3e5107a36fa52215d04e1567c13bf65defcce2e41f *evidence/staff-broken.csv
+
+$ bash scripts/fix.sh diagnose evidence/staff-broken.csv
+$ file evidence/staff-broken.csv
+evidence/staff-broken.csv: Non-ISO extended-ASCII text, with CRLF line terminators
+
+$ head -c 16 evidence/staff-broken.csv | xxd
+00000000: 4944 3bd4 e0ec e8eb e8ff 3bc8 ecff 3bce  ID;.......;...;.
+
+BOM: none
+lines (LF): 16   lines ending CRLF: 16   CR bytes: 16
+line endings: CRLF (Windows)
+
+# Which code page? Decode the same bytes two ways and compare a known Kazakh name:
+$ iconv -f WINDOWS-1251 -t UTF-8 evidence/staff-broken.csv | head -6
+ID;Фамилия;Имя;Отдел;Должность;Город
+101;Јбдірахманова;Аружан;Бухгалтерия;Главный бухгалтер;Алматы
+102;Иванов;Сергей;ИТ-отдел;Системный администратор;Алматы
+103;Ќасымов;Нўрлан;Продажи;Менеджер по продажам;Астана
+104;Петрова;Елена;Отдел кадров;Специалист по кадрам;Алматы
+105;Сейітќали;Айгерім;Маркетинг;Дизайнер;Шымкент
+
+$ iconv -f RK1048 -t UTF-8 evidence/staff-broken.csv | head -6
+ID;Фамилия;Имя;Отдел;Должность;Город
+101;Әбдірахманова;Аружан;Бухгалтерия;Главный бухгалтер;Алматы
+102;Иванов;Сергей;ИТ-отдел;Системный администратор;Алматы
+103;Қасымов;Нұрлан;Продажи;Менеджер по продажам;Астана
+104;Петрова;Елена;Отдел кадров;Специалист по кадрам;Алматы
+105;Сейітқали;Айгерім;Маркетинг;Дизайнер;Шымкент
+
+# The bytes of the Kazakh letters, row 101 (surname) and row 103 (surname, first name):
+$ xxd -s 0x28 -l 16 evidence/staff-broken.csv
+00000028: 313b a3e1 e4b3 f0e0 f5ec e0ed eee2 e03b  1;.............;
+$ xxd -s 0xa4 -l 12 evidence/staff-broken.csv
+000000a4: 8de0 f1fb ecee e23b cda2 f0eb            .......;....

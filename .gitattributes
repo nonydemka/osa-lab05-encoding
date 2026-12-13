@@ -1,0 +1,2 @@
+# The CSVs are evidence about bytes (encoding, CRLF vs LF, BOM): store them exactly as they are.
+*.csv -text

@@ -1,0 +1,21 @@
+# Lab 5 fix -- Git Bash on the host laptop, 14.12.2026 00:15
+$ bash scripts/fix.sh convert RK1048 evidence/staff-broken.csv evidence/staff-fixed.csv --bom
+converted evidence/staff-broken.csv (RK1048) -> evidence/staff-fixed.csv (UTF-8, LF, BOM)
+
+$ bash scripts/fix.sh diagnose evidence/staff-fixed.csv
+$ file evidence/staff-fixed.csv
+evidence/staff-fixed.csv: Unicode text, UTF-8 (with BOM) text
+
+$ head -c 16 evidence/staff-fixed.csv | xxd
+00000000: efbb bf49 443b d0a4 d0b0 d0bc d0b8 d0bb  ...ID;..........
+
+BOM: UTF-8 (EF BB BF)
+lines (LF): 16   lines ending CRLF: 0   CR bytes: 0
+line endings: LF (Unix)
+
+# row 101 in the fixed file: the Kazakh letter Ә is now the UTF-8 pair D3 98 (in the original it was the single byte A3):
+$ xxd -s 69 -l 16 evidence/staff-fixed.csv
+00000045: 3130 313b d398 d0b1 d0b4 d196 d180 d0b0  101;............
+
+# the original is unchanged:
+fecc66e3d7ab4e51f7d72f3e5107a36fa52215d04e1567c13bf65defcce2e41f *evidence/staff-broken.csv
